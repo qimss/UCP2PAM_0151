@@ -6,4 +6,46 @@
     <string name="entry_hewan">Tambah Hewan</string>
     <string name="edit_hewan">Edit Hewan</string>
     <string name="detail_hewan">Detail Hewan</string>
+
+    <string name="kembali">Kembali</string>
+    <string name="simpan">Simpan</string>
+    <string name="pilih">Pilih</string>
+    <string name="batal">Batal</string>
+    <string name="coba_lagi">Coba Lagi</string>
+    <string name="muat_ulang">Muat Ulang</string>
+
+    <string name="label_username">Username (min. 3 karakter)</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="label_password_min">Password (min. 8 karakter)</string>
+    <string name="belum_punya_akun">Belum punya akun?</string>
+
+    <string name="refresh">Refresh</string>
+    <string name="logout">Logout</string>
+    <string name="halo_user">Halo, %1$s</string>
+    <string name="cari_hewan">Cari nama, jenis, atau status…</string>
+    <string name="data_kosong">Belum ada data hewan</string>
+
+    <string name="label_nama_hewan">Nama Hewan*</string>
+    <string name="label_jenis_hewan">Jenis Hewan*</string>
+    <string name="placeholder_jenis_hewan">Pilih jenis hewan</string>
+    <string name="label_tanggal_lahir">Tanggal Lahir (opsional)</string>
+    <string name="placeholder_tanggal_lahir">Pilih dari kalender</string>
+    <string name="hapus_tanggal">Hapus Tanggal</string>
+    <string name="pilih_tanggal">Pilih Tanggal</string>
+    <string name="label_harga">Harga*</string>
+    <string name="prefix_rp">"Rp "</string>
+    <string name="label_status">Status</string>
+
+    <string name="format_nama">Nama: %1$s</string>
+    <string name="format_jenis">Jenis: %1$s</string>
+    <string name="format_tanggal_lahir">Tanggal Lahir: %1$s</string>
+    <string name="format_harga">Harga: %1$s</string>
+    <string name="format_status">Status: %1$s</string>
+    <string name="hapus_data">Hapus Data</string>
+    <string name="konfirmasi_hapus_judul">Konfirmasi Hapus</string>
+    <string name="konfirmasi_hapus_pesan">Apakah Anda yakin ingin menghapus data hewan ini?</string>
+    <string name="ya_hapus">Ya, Hapus</string>
+
+    <string name="tanggal_format">yyyy-MM-dd</string>
 </resources>
