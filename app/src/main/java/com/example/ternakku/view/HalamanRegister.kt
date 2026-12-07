@@ -27,6 +27,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ternakku.R
 import com.example.ternakku.uicontroller.routes.DestinasiRegister
 import com.example.ternakku.viewmodel.AuthUiState
 import com.example.ternakku.viewmodel.AuthViewModel
@@ -65,7 +66,7 @@ fun HalamanRegister(
             OutlinedTextField(
                 value = username,
                 onValueChange = { username = it; viewModel.resetState() },
-                label = { Text("Username (min. 3 karakter)") },
+                label = { Text(stringResource(R.string.label_username)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -74,7 +75,7 @@ fun HalamanRegister(
             OutlinedTextField(
                 value = email,
                 onValueChange = { email = it; viewModel.resetState() },
-                label = { Text("Email") },
+                label = { Text(stringResource(R.string.label_email)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 modifier = Modifier.fillMaxWidth()
@@ -84,7 +85,7 @@ fun HalamanRegister(
             OutlinedTextField(
                 value = password,
                 onValueChange = { password = it; viewModel.resetState() },
-                label = { Text("Password (min. 8 karakter)") },
+                label = { Text(stringResource(R.string.label_password_min)) },
                 singleLine = true,
                 visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -109,7 +110,7 @@ fun HalamanRegister(
                 if (uiState is AuthUiState.Loading) {
                     CircularProgressIndicator(strokeWidth = 2.dp)
                 } else {
-                    Text("Register")
+                    Text(stringResource(DestinasiRegister.titleRes))
                 }
             }
         }

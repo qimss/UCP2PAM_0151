@@ -25,6 +25,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ternakku.R
 import com.example.ternakku.uicontroller.routes.DestinasiEntry
 import com.example.ternakku.viewmodel.EntryViewModel
 import com.example.ternakku.viewmodel.HewanFormState
@@ -109,7 +110,7 @@ fun FormHewanBody(
             onValueChange = {input ->
                 if(input.all{it.isLetter() || it.isWhitespace()}){
                 onValueChange(formState.copy(nama = input)) }},
-            label = { Text("Nama Hewan*") },
+            label = { Text(stringResource(R.string.label_nama_hewan)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
@@ -121,8 +122,8 @@ fun FormHewanBody(
                 value = formState.jenis,
                 onValueChange = {},
                 readOnly = true,
-                label = { Text("Jenis Hewan*") },
-                placeholder = { Text("Pilih jenis hewan") },
+                label = { Text(stringResource(R.string.label_jenis_hewan)) },
+                placeholder = { Text(stringResource(R.string.placeholder_jenis_hewan)) },
                 trailingIcon = {
                     ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedJenis)
                 },
@@ -150,17 +151,17 @@ fun FormHewanBody(
             value = formState.tanggalLahir,
             onValueChange = {},
             readOnly = true,
-            label = { Text("Tanggal Lahir (opsional)") },
-            placeholder = { Text("Pilih dari kalender") },
+            label = { Text(stringResource(R.string.label_tanggal_lahir)) },
+            placeholder = { Text(stringResource(R.string.placeholder_tanggal_lahir)) },
             trailingIcon = {
                 Row {
                     if (formState.tanggalLahir.isNotEmpty()) {
                         IconButton(onClick = { onValueChange(formState.copy(tanggalLahir = "")) }) {
-                            Icon(Icons.Default.Clear, contentDescription = "Hapus Tanggal")
+                            Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.hapus_tanggal))
                         }
                     }
                     IconButton(onClick = { showDatePicker = true }) {
-                        Icon(Icons.Default.DateRange, contentDescription = "Pilih Tanggal")
+                        Icon(Icons.Default.DateRange, contentDescription = stringResource(R.string.pilih_tanggal))
                     }
                 }
             },
@@ -170,14 +171,14 @@ fun FormHewanBody(
         OutlinedTextField(
             value = formState.harga,
             onValueChange = { onValueChange(formState.copy(harga = it)) },
-            label = { Text("Harga*") },
-            prefix = { Text("Rp ") },
+            label = { Text(stringResource(R.string.label_harga)) },
+            prefix = { Text(stringResource(R.string.prefix_rp)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.fillMaxWidth()
         )
 
-        Text("Status", style = MaterialTheme.typography.labelLarge)
+        Text(stringResource(R.string.label_status), style = MaterialTheme.typography.labelLarge)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("tersedia", "terjual").forEach { opsi ->
                 FilterChip(
@@ -201,7 +202,7 @@ fun FormHewanBody(
             if (isLoading) {
                 CircularProgressIndicator(strokeWidth = 2.dp)
             } else {
-                Text("Simpan")
+                Text(stringResource(R.string.simpan))
             }
         }
     }
@@ -220,12 +221,12 @@ fun FormHewanBody(
                     }
                     showDatePicker = false
                 }) {
-                    Text("Pilih")
+                    Text(stringResource(R.string.pilih))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDatePicker = false }) {
-                    Text("Batal")
+                    Text(stringResource(R.string.batal))
                 }
             }
         ) {

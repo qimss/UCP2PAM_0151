@@ -2,6 +2,7 @@ package com.example.ternakku.view
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,6 +29,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ternakku.R
 import com.example.ternakku.uicontroller.routes.DestinasiLogin
 import com.example.ternakku.viewmodel.AuthUiState
 import com.example.ternakku.viewmodel.AuthViewModel
@@ -62,7 +64,7 @@ fun HalamanLogin(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "TernakKU",
+                text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineMedium
             )
             Spacer(modifier = Modifier.height(24.dp))
@@ -70,7 +72,7 @@ fun HalamanLogin(
             OutlinedTextField(
                 value = email,
                 onValueChange = { email = it; viewModel.resetState() },
-                label = { Text("Email") },
+                label = { Text(stringResource(R.string.label_email)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 modifier = Modifier.fillMaxWidth()
@@ -80,7 +82,7 @@ fun HalamanLogin(
             OutlinedTextField(
                 value = password,
                 onValueChange = { password = it; viewModel.resetState() },
-                label = { Text("Password") },
+                label = { Text(stringResource(R.string.label_password)) },
                 singleLine = true,
                 visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -105,17 +107,21 @@ fun HalamanLogin(
                 if (uiState is AuthUiState.Loading) {
                     CircularProgressIndicator(strokeWidth = 2.dp)
                 } else {
-                    Text("Login")
+                    Text(stringResource(DestinasiLogin.titleRes))
                 }
             }
 
             Spacer(modifier = Modifier.height(8.dp))
-            TextButton(onClick = {
-                viewModel.resetState()
-                onNavigateToRegister()
-            }) {
-                Text("Belum punya akun? Register")
+            Row() {
+                Text(stringResource(R.string.belum_punya_akun))
+                TextButton(onClick = {
+                    viewModel.resetState()
+                    onNavigateToRegister()
+                }) {
+                    Text(stringResource(R.string.register_title))
+                }
             }
+
         }
     }
 }

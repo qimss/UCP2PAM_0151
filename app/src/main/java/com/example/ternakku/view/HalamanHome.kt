@@ -36,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ternakku.R
 import com.example.ternakku.modeldata.DataHewan
 import com.example.ternakku.uicontroller.routes.DestinasiHome
 import com.example.ternakku.viewmodel.HomeViewModel
@@ -64,17 +65,17 @@ fun HalamanHome(
                 canNavigateBack = false,
                 actions = {
                     IconButton(onClick = { viewModel.loadHewan() }) {
-                        Icon(Icons.Default.Refresh, contentDescription = "Refresh")
+                        Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.refresh))
                     }
                     IconButton(onClick = { viewModel.logout(onLogout) }) {
-                        Icon(Icons.AutoMirrored.Filled.ExitToApp, contentDescription = "Logout")
+                        Icon(Icons.AutoMirrored.Filled.ExitToApp, contentDescription = stringResource(R.string.logout))
                     }
                 }
             )
         },
         floatingActionButton = {
             FloatingActionButton(onClick = navigateToEntry) {
-                Icon(Icons.Default.Add, contentDescription = "Tambah Hewan")
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.entry_hewan))
             }
         }
     ) { innerPadding ->
@@ -87,7 +88,7 @@ fun HalamanHome(
             OutlinedTextField(
                 value = viewModel.searchQuery,
                 onValueChange = { viewModel.onSearchQueryChange(it) },
-                label = { Text("Cari nama, jenis, atau status...") },
+                label = { Text(stringResource(R.string.cari_hewan)) },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
@@ -109,14 +110,14 @@ fun HalamanHome(
                         Text(text = status.message, color = MaterialTheme.colorScheme.error)
                         Spacer(modifier = Modifier.height(8.dp))
                         Button(onClick = { viewModel.loadHewan() }) {
-                            Text("Coba Lagi")
+                            Text(stringResource(R.string.coba_lagi))
                         }
                     }
                 }
                 is StatusUiHewan.Success -> {
                     if (status.hewan.isEmpty()) {
                         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text("Belum ada data hewan")
+                            Text(stringResource(R.string.data_kosong))
                         }
                     } else {
                         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -163,8 +164,8 @@ fun ItemHewanCard(
                 )
             }
             Spacer(modifier = Modifier.height(4.dp))
-            Text(text = "Jenis: ${hewan.jenis}", style = MaterialTheme.typography.bodyMedium)
-            Text(text = "Harga: ${formatRupiah(hewan.harga)}", style = MaterialTheme.typography.bodyMedium)
+            Text(text = stringResource(R.string.format_jenis, hewan.jenis), style = MaterialTheme.typography.bodyMedium)
+            Text(text = stringResource(R.string.format_harga, formatRupiah(hewan.harga)), style = MaterialTheme.typography.bodyMedium)
         }
     }
 }

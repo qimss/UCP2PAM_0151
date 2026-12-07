@@ -33,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ternakku.R
 import com.example.ternakku.uicontroller.routes.DestinasiDetail
 import com.example.ternakku.viewmodel.DetailViewModel
 import com.example.ternakku.viewmodel.PenyediaViewModel
@@ -62,7 +63,7 @@ fun HalamanDetail(
                 FloatingActionButton(
                     onClick = { statusDetail.hewan.id?.let(navigateToEdit) }
                 ) {
-                    Icon(Icons.Default.Edit, contentDescription = "Edit Hewan")
+                    Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.edit_hewan))
                 }
             }
         }
@@ -85,7 +86,7 @@ fun HalamanDetail(
                         Text(statusDetail.message, color = MaterialTheme.colorScheme.error)
                         Spacer(modifier = Modifier.height(8.dp))
                         Button(onClick = { viewModel.loadDetailHewan() }) {
-                            Text("Muat Ulang")
+                            Text(stringResource(R.string.muat_ulang))
                         }
                     }
                 }
@@ -97,11 +98,14 @@ fun HalamanDetail(
                                 modifier = Modifier.padding(16.dp),
                                 verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Text("Nama: ${hewan.nama}", style = MaterialTheme.typography.titleMedium)
-                                Text("Jenis: ${hewan.jenis}")
-                                Text("Tanggal Lahir: ${hewan.tanggalLahir ?: "-"}")
-                                Text("Harga: ${formatRupiah(hewan.harga)}")
-                                Text("Status: ${hewan.status}")
+                                Text(
+                                    stringResource(R.string.format_nama, hewan.nama),
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                                Text(stringResource(R.string.format_jenis, hewan.jenis))
+                                Text(stringResource(R.string.format_tanggal_lahir, hewan.tanggalLahir ?: "-"))
+                                Text(stringResource(R.string.format_harga, formatRupiah(hewan.harga)))
+                                Text(stringResource(R.string.format_status, hewan.status))
                             }
                         }
 
@@ -112,7 +116,7 @@ fun HalamanDetail(
                             ),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Text("Hapus Data")
+                            Text(stringResource(R.string.hapus_data))
                         }
                     }
                 }
@@ -123,19 +127,19 @@ fun HalamanDetail(
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
-            title = { Text("Konfirmasi Hapus") },
-            text = { Text("Apakah Anda yakin ingin menghapus data hewan ini?") },
+            title = { Text(stringResource(R.string.konfirmasi_hapus_judul)) },
+            text = { Text(stringResource(R.string.konfirmasi_hapus_pesan)) },
             confirmButton = {
                 TextButton(onClick = {
                     showDeleteDialog = false
                     viewModel.deleteHewan(navigateBack)
                 }) {
-                    Text("Ya, Hapus", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.ya_hapus), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteDialog = false }) {
-                    Text("Batal")
+                    Text(stringResource(R.string.batal))
                 }
             }
         )
