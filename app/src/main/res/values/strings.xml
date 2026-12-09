@@ -27,6 +27,7 @@
     <string name="data_kosong">Belum ada data hewan</string>
 
     <string name="label_nama_hewan">Nama Hewan*</string>
+    <string name="error_trailing_space">Tidak boleh diakhiri spasi</string>
     <string name="label_jenis_hewan">Jenis Hewan*</string>
     <string name="placeholder_jenis_hewan">Pilih jenis hewan</string>
     <string name="label_tanggal_lahir">Tanggal Lahir (opsional)</string>
