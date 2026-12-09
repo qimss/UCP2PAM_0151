@@ -1,5 +1,6 @@
 package com.example.ternakku.view
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -7,7 +8,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -71,9 +75,15 @@ fun HalamanLogin(
 
             OutlinedTextField(
                 value = email,
-                onValueChange = { email = it; viewModel.resetState() },
+                onValueChange = {
+                    if (!it.contains(" ") && it.length <= 100) {
+                        email = it
+                        viewModel.resetState()
+                    }
+                },
                 label = { Text(stringResource(R.string.label_email)) },
                 singleLine = true,
+                shape = RoundedCornerShape(16.dp),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 modifier = Modifier.fillMaxWidth()
             )
@@ -81,9 +91,15 @@ fun HalamanLogin(
 
             OutlinedTextField(
                 value = password,
-                onValueChange = { password = it; viewModel.resetState() },
+                onValueChange = {
+                    if (it.length <= 100) {
+                        password = it
+                        viewModel.resetState()
+                    }
+                },
                 label = { Text(stringResource(R.string.label_password)) },
                 singleLine = true,
+                shape = RoundedCornerShape(16.dp),
                 visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 modifier = Modifier.fillMaxWidth()
@@ -114,14 +130,20 @@ fun HalamanLogin(
             Spacer(modifier = Modifier.height(8.dp))
             Row() {
                 Text(stringResource(R.string.belum_punya_akun))
-                TextButton(onClick = {
-                    viewModel.resetState()
-                    onNavigateToRegister()
-                }) {
-                    Text(stringResource(R.string.register_title))
-                }
+                Spacer(modifier = Modifier.width(2.dp))
+                Text(
+                    text = stringResource(R.string.register_title),
+                    color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.labelLarge,
+                    modifier = Modifier
+                        .alignByBaseline()
+                        .offset(y = 2.dp)
+                        .clickable{
+                        viewModel.resetState()
+                        onNavigateToRegister()
+                    }
+                )
             }
-
         }
     }
 }

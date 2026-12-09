@@ -38,9 +38,13 @@ class EntryViewModel(
 
     private fun validate(state: HewanFormState): Boolean {
         val hargaInt = state.harga.toIntOrNull()
+        val namaValid = state.nama.isNotBlank() &&
+                !state.nama.startsWith(" ") &&
+                !state.nama.endsWith(" ") &&
+                Regex("^[a-zA-Z\\s]+$").matches(state.nama.trim())
         val tanggalValid = state.tanggalLahir.isBlank() ||
                 Regex("^\\d{4}-\\d{2}-\\d{2}$").matches(state.tanggalLahir.trim())
-        return state.nama.isNotBlank() &&
+        return namaValid &&
                 state.jenis.isNotBlank() &&
                 hargaInt != null && hargaInt > 0 &&
                 tanggalValid

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -65,18 +66,30 @@ fun HalamanRegister(
         ) {
             OutlinedTextField(
                 value = username,
-                onValueChange = { username = it; viewModel.resetState() },
+                onValueChange = {
+                    if (!it.contains(" ") && it.length <= 100) {
+                        username = it
+                        viewModel.resetState()
+                    }
+                },
                 label = { Text(stringResource(R.string.label_username)) },
                 singleLine = true,
+                shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.fillMaxWidth()
             )
             Spacer(modifier = Modifier.height(12.dp))
 
             OutlinedTextField(
                 value = email,
-                onValueChange = { email = it; viewModel.resetState() },
+                onValueChange = {
+                    if (!it.contains(" ") && it.length <= 100) {
+                        email = it
+                        viewModel.resetState()
+                    }
+                },
                 label = { Text(stringResource(R.string.label_email)) },
                 singleLine = true,
+                shape = RoundedCornerShape(16.dp),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 modifier = Modifier.fillMaxWidth()
             )
@@ -84,9 +97,15 @@ fun HalamanRegister(
 
             OutlinedTextField(
                 value = password,
-                onValueChange = { password = it; viewModel.resetState() },
+                onValueChange = {
+                    if (it.length <= 100) {
+                        password = it
+                        viewModel.resetState()
+                    }
+                },
                 label = { Text(stringResource(R.string.label_password_min)) },
                 singleLine = true,
+                shape = RoundedCornerShape(16.dp),
                 visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 modifier = Modifier.fillMaxWidth()

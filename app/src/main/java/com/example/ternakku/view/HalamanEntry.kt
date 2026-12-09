@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -42,6 +43,7 @@ import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.getValue
@@ -49,6 +51,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
@@ -105,13 +108,23 @@ fun FormHewanBody(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        val isNamaTrailingSpace = formState.nama.endsWith(" ")
         OutlinedTextField(
             value = formState.nama,
-            onValueChange = {input ->
-                if(input.all{it.isLetter() || it.isWhitespace()}){
-                onValueChange(formState.copy(nama = input)) }},
+            onValueChange = { input ->
+                if (!input.startsWith(" ") && input.all { it.isLetter() || it.isWhitespace() }) {
+                    onValueChange(formState.copy(nama = input))
+                }
+            },
             label = { Text(stringResource(R.string.label_nama_hewan)) },
+            isError = isNamaTrailingSpace,
+            supportingText = {
+                if (isNamaTrailingSpace) {
+                    Text(stringResource(R.string.error_trailing_space))
+                }
+            },
             singleLine = true,
+            shape = RoundedCornerShape(16.dp),
             modifier = Modifier.fillMaxWidth()
         )
         ExposedDropdownMenuBox(
@@ -124,6 +137,7 @@ fun FormHewanBody(
                 readOnly = true,
                 label = { Text(stringResource(R.string.label_jenis_hewan)) },
                 placeholder = { Text(stringResource(R.string.placeholder_jenis_hewan)) },
+                shape = RoundedCornerShape(16.dp),
                 trailingIcon = {
                     ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedJenis)
                 },
@@ -153,6 +167,7 @@ fun FormHewanBody(
             readOnly = true,
             label = { Text(stringResource(R.string.label_tanggal_lahir)) },
             placeholder = { Text(stringResource(R.string.placeholder_tanggal_lahir)) },
+            shape = RoundedCornerShape(16.dp),
             trailingIcon = {
                 Row {
                     if (formState.tanggalLahir.isNotEmpty()) {
@@ -170,10 +185,17 @@ fun FormHewanBody(
         )
         OutlinedTextField(
             value = formState.harga,
-            onValueChange = { onValueChange(formState.copy(harga = it)) },
+            onValueChange = { input ->
+                val clean = input.filter { it.isDigit() }.trimStart('0')
+                val nilai = clean.toLongOrNull() ?: 0L
+                if (clean.isEmpty() || nilai <= 2_000_000_000L) {
+                    onValueChange(formState.copy(harga = clean))
+                }
+            },
             label = { Text(stringResource(R.string.label_harga)) },
             prefix = { Text(stringResource(R.string.prefix_rp)) },
             singleLine = true,
+            shape = RoundedCornerShape(16.dp),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.fillMaxWidth()
         )
@@ -208,8 +230,21 @@ fun FormHewanBody(
     }
 
     if (showDatePicker) {
+        val todayUtcMillis = remember {
+            val local = Calendar.getInstance()
+            Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+                clear()
+                set(local.get(Calendar.YEAR), local.get(Calendar.MONTH), local.get(Calendar.DAY_OF_MONTH))
+            }.timeInMillis
+        }
+
         val datePickerState = rememberDatePickerState(
-            initialSelectedDateMillis = parseDateToMillis(formState.tanggalLahir)
+            initialSelectedDateMillis = parseDateToMillis(formState.tanggalLahir),
+            selectableDates = object : SelectableDates {
+                override fun isSelectableDate(utcTimeMillis: Long): Boolean {
+                    return utcTimeMillis <= todayUtcMillis
+                }
+            }
         )
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },

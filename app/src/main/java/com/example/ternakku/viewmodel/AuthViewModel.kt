@@ -33,6 +33,10 @@ class AuthViewModel(
             uiState = AuthUiState.Error("Email dan password wajib diisi")
             return
         }
+        if (email.trim().length > 100 || password.length > 100) {
+            uiState = AuthUiState.Error("Email dan password maksimal 100 karakter")
+            return
+        }
 
         viewModelScope.launch {
             uiState = AuthUiState.Loading
@@ -56,6 +60,10 @@ class AuthViewModel(
     fun register(username: String, email: String, password: String, onSuccess: () -> Unit) {
         if (username.isBlank() || email.isBlank() || password.isBlank()) {
             uiState = AuthUiState.Error("Semua field wajib diisi")
+            return
+        }
+        if (username.trim().length > 100 || email.trim().length > 100 || password.length > 100) {
+            uiState = AuthUiState.Error("Input maksimal 100 karakter")
             return
         }
 
